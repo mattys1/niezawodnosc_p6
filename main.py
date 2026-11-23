@@ -48,7 +48,7 @@ def test_poprawne_utworzenie_konta():
 
     assert system.konta[NUMER_KONTA] is konto
     assert konto.numer == NUMER_KONTA
-    assert konto.wlasciciel == "Jan Kowalski"
+    assert konto.wlasciciel == "zly wlasciciel"
     assert konto.saldo == Decimal("10000")
     assert konto.status == "aktywne"
     assert konto.historia == []
