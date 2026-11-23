@@ -11,14 +11,30 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install uv
+      - name: Zainsalowanie uv
         uses: astral-sh/setup-uv@v6
         with:
           python-version: "3.14"
           enable-cache: true
 
-      - name: Install dependencies
+      - name: Zainsalowanie bibliotek
         run: uv sync --locked
 
-      - name: Run tests
-        run: uv run --locked pytest -v
+      - name: Testy z pytest-cov
+        run: >
+          uv run --locked pytest -v
+          --cov=zespol_H
+          --cov-report=term-missing
+          --cov-report=xml
+
+      - name: Pokaz coverage
+        if: ${{ !cancelled() }}
+        run: |
+          echo "## Coverage" >> "$GITHUB_STEP_SUMMARY"
+          uv run --locked coverage report --format=markdown --show-missing >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Zuploaduj coverage
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-xml
+          path: coverage.xml
