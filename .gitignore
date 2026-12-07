@@ -1,0 +1,10 @@
+.venv*/
+__pycache__/
+.pytest_cache/
+.gremlins_cache/
+.coverage
+coverage.xml
+coverage.json
+htmlcov*/
+awarie.jsonl
+screeny/
