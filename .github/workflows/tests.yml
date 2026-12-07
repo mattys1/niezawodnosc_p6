@@ -24,6 +24,7 @@ jobs:
         run: >
           uv run --locked pytest -v
           --cov=zespol_H
+          --cov=odpornosc
           --cov-report=term-missing
           --cov-report=xml
 
